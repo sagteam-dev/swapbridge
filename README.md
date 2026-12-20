@@ -8,7 +8,7 @@
 [![REST API](https://img.shields.io/badge/Crypto%20API-OpenAPI%203.1-6366f1?style=flat-square)](https://swapbridge.app/openapi.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-94a3b8?style=flat-square)](./LICENSE)
 
-**SwapBridge** is a **non-custodial crypto swap**, **cross-chain crypto bridge**, and **non-custodial crypto exchange** offering a free, zero-auth **crypto exchange MCP server**, **crypto api** / **crypto swap api**, **crypto bridge api**, and **AI agent crypto skill**. Run an **instant crypto swap** or **no KYC crypto swap** across **573+ coins and tokens on 52 networks** (Bitcoin, Ethereum, Solana, Monero, USDT, USDC, TON, XRP, and more) with **no account, no API key, and no wallet connection**.
+**SwapBridge** is a **non-custodial crypto swap**, **cross-chain crypto bridge**, and **non-custodial crypto exchange** offering a free, zero-auth **crypto exchange MCP server**, **crypto api** / **crypto swap api**, **crypto bridge api**, and **AI agent crypto skill**. Run an **instant crypto swap** with **no KYC to start** across **573+ coins and tokens on 52 networks** (Bitcoin, Ethereum, Solana, Monero, USDT, USDC, TON, XRP, and more) with **no account, no API key, and no wallet connection**.
 
 - **Web App:** [https://swapbridge.app](https://swapbridge.app)
 - **Developer Portal:** [https://swapbridge.app/developers](https://swapbridge.app/developers)
@@ -16,6 +16,7 @@
 - **Remote MCP Endpoint (`crypto swap mcp` / `crypto bridge mcp`):** `https://swapbridge.app/mcp` (Streamable HTTP, stateless, zero auth)
 - **REST API Base URL (`crypto api` / `crypto exchange api` / `defi swap api`):** `https://swapbridge.app/api/v1` ([OpenAPI 3.1](https://swapbridge.app/openapi.json))
 - **LLM Documentation:** [`llms.txt`](https://swapbridge.app/llms.txt) · [`llms-full.txt`](https://swapbridge.app/llms-full.txt)
+- **Agent Skill:** [`skill.md`](https://swapbridge.app/skill.md) · [`/.well-known/agent-skills/index.json`](https://swapbridge.app/.well-known/agent-skills/index.json)
 - **Contact:** [swapbridge.app/contact](https://swapbridge.app/contact)
 
 ---
@@ -27,6 +28,14 @@ Install the SwapBridge **crypto swap** & **crypto bridge** skill into Claude Cod
 ```bash
 npx skills add sagteam-dev/swapbridge
 ```
+
+Or install the same skill straight from the website, which publishes it in the Agent Skills discovery format at [`/.well-known/agent-skills/index.json`](https://swapbridge.app/.well-known/agent-skills/index.json):
+
+```bash
+npx skills add https://swapbridge.app
+```
+
+Assistants that can read web pages can also load [`https://swapbridge.app/skill.md`](https://swapbridge.app/skill.md) directly.
 
 This **AI agent crypto skill** guides assistants to quote rates, resolve multi-network tickers, validate wallet addresses, create non-custodial swap orders, and track execution via **swap by MCP** (`https://swapbridge.app/mcp`) or **swap by API** (`https://swapbridge.app/api/v1`).
 
@@ -42,7 +51,30 @@ SwapBridge provides a hosted, stateless **Model Context Protocol crypto** server
 claude mcp add --transport http swapbridge https://swapbridge.app/mcp
 ```
 
-### Cursor (`.cursor/mcp.json`)
+Or install the SwapBridge plugin from this repository, which adds the MCP server and the skill in one step:
+
+```text
+/plugin install swapbridge --marketplace sagteam-dev/swapbridge
+```
+
+On Claude Code versions before 2.1.275, run `/plugin marketplace add sagteam-dev/swapbridge` first, then `/plugin install swapbridge@swapbridge`.
+
+### Claude (claude.ai and Claude Desktop)
+
+1. Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors), choose **Add**, then **Add custom connector**.
+2. Enter the name `SwapBridge` and the URL `https://swapbridge.app/mcp`.
+3. Choose **No sign-in** and add the connector.
+
+The Free plan allows one custom connector. On Team and Enterprise plans, an owner adds it first under Organization settings.
+
+### ChatGPT
+
+1. Open [chatgpt.com/plugins](https://chatgpt.com/plugins), press the plus button and choose **Add custom MCP server**.
+2. Enter a name and the URL `https://swapbridge.app/mcp`, leave authentication off, and create the plugin.
+
+Custom MCP servers are available to Business, Enterprise and Edu workspaces on the web.
+
+### Cursor, now Grok Build (`~/.cursor/mcp.json` or `.cursor/mcp.json`)
 
 ```json
 {
@@ -54,9 +86,9 @@ claude mcp add --transport http swapbridge https://swapbridge.app/mcp
 }
 ```
 
-### Claude Desktop / Windsurf / Cline
+### Windsurf, Cline and other MCP clients
 
-Add a remote Streamable HTTP connector pointing to `https://swapbridge.app/mcp` (no authentication), or connect via `mcp-remote`:
+Add a remote Streamable HTTP server pointing to `https://swapbridge.app/mcp` (no authentication). Clients that only run local servers can connect through `mcp-remote`:
 
 ```json
 {
@@ -69,18 +101,23 @@ Add a remote Streamable HTTP connector pointing to `https://swapbridge.app/mcp` 
 }
 ```
 
-### VS Code (`.vscode/mcp.json`)
+### VS Code with GitHub Copilot (`.mcp.json` or `~/.copilot/mcp-config.json`)
+
+Run **MCP: Add Server** from the Command Palette, choose **HTTP**, enter `https://swapbridge.app/mcp` and the ID `swapbridge`, then choose **Copilot Global**. Or add it by hand to `.mcp.json` in the workspace root (shared with your team) or `~/.copilot/mcp-config.json` (every workspace):
 
 ```json
 {
-  "servers": {
+  "mcpServers": {
     "swapbridge": {
       "type": "http",
-      "url": "https://swapbridge.app/mcp"
+      "url": "https://swapbridge.app/mcp",
+      "tools": ["*"]
     }
   }
 }
 ```
+
+The older `.vscode/mcp.json` format (with a `servers` key) is deprecated for new Copilot setups.
 
 ---
 
@@ -90,11 +127,11 @@ All 5 tools are live on `https://swapbridge.app/mcp` and return both text and `s
 
 | Tool | Required Inputs | Optional Inputs | Description |
 | --- | --- | --- | --- |
-| `list_coins` | — | `query`, `side` (`send` | `receive`), `limit` | Search 573+ supported coins and tokens across 52 networks and retrieve exact lowercase tickers, networks, and memo/tag requirements. |
-| `get_quote` | `from`, `to` | `amount`, `receive_amount`, `fixed_rate` | Estimate a floating-rate **crypto swap** or **cross-chain crypto bridge** transfer with exchange and payout network fees included, plus min/max limits. |
+| `list_coins` | — | `query`, `side` (`send` or `receive`), `limit` | Search 573+ supported coins and tokens across 52 networks and retrieve exact lowercase tickers, networks, and memo/tag requirements. |
+| `get_quote` | `from`, `to` | `amount`, `receive_amount`, `fixed_rate` | Estimate a floating-rate **crypto swap** or **cross-chain crypto bridge** transfer with exchange and payout network fees included, plus min/max limits. Fixed rates are not available at the moment. |
 | `validate_address` | `coin`, `address` | — | Validate that a payout or refund wallet address matches the target coin and network format before creating a swap. |
 | `create_swap` | `from`, `to`, `amount`, `address` | `extra_id`, `no_extra_id`, `refund_address`, `refund_extra_id`, `fixed_rate`, `rate_id` | Create a non-custodial swap order and return a one-time deposit address, exact send amount, and live status URL (`https://swapbridge.app/tx/{id}`). Moves no funds. |
-| `get_swap_status` | `id` | — | Check real-time swap status (`waiting`, `confirming`, `exchanging`, `sending`, `finished`, `failed`, `refunded`, `expired`) and payout transaction hash. |
+| `get_swap_status` | `id` | — | Check real-time swap status (`new`, `waiting`, `confirming`, `exchanging`, `sending`, `finished`, `failed`, `refunded`, `verifying`, `expired`) and payout transaction hash. |
 
 ---
 
@@ -129,10 +166,11 @@ curl -X POST "https://swapbridge.app/api/v1/swaps" \
     "from": "btc",
     "to": "eth",
     "amount": "0.01",
-    "address": "0x1111111111111111111111111111111111111111",
-    "refund_address": "bc1qexamplerefundaddress0000000000000000"
+    "address": "0x1111111111111111111111111111111111111111"
   }'
 ```
+
+Replace the example `address` with the real ETH address that should receive the coins. Add `refund_address` (a BTC address) to get the deposit back if the swap fails, and `extra_id` when the receiving coin needs a memo or tag. The response holds the one-time deposit address, the exact amount to send and the `status_url`. Creating a swap moves no funds.
 
 ### 5. Track Swap Status
 
@@ -148,6 +186,8 @@ curl "https://swapbridge.app/api/v1/swaps/{id}"
 - **MCP server limits:** 300 tool calls/minute and 30 swap creations/10 minutes per IP.
 - **Non-custodial architecture:** Creating a swap moves no funds and never connects to a user's wallet or requests seed phrases or private keys. Users send coins directly from their own wallet to a one-time deposit address.
 - **Execution:** Swaps are executed by ChangeNOW. Quotes include the exchange fee, SwapBridge's margin, and the payout network fee.
+- **Compliance checks:** ChangeNOW can pause a swap for a check (status `verifying`). The user then contacts support with the swap ID.
+- **Same-coin swaps:** API and MCP swaps need two different coins. Private same-coin transfers are on the website at [swapbridge.app/private](https://swapbridge.app/private).
 - **Status & Support:** Every swap has a public status page at `https://swapbridge.app/tx/{id}`. For support, visit [swapbridge.app/contact](https://swapbridge.app/contact).
 
 ---
