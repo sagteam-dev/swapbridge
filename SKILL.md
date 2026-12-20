@@ -1,6 +1,6 @@
 ---
 name: swapbridge
-description: Crypto swap, crypto bridge, and crypto exchange skill powered by SwapBridge (573+ coins across 52 networks). Supports crypto swap by MCP (https://swapbridge.app/mcp) and crypto swap by API (https://swapbridge.app/api/v1) with no account, no API key, and no wallet connection. List coins, get floating-rate quotes, validate wallet addresses, create non-custodial swap orders, and track swap status.
+description: Non-custodial crypto swap, instant crypto swap, cross-chain crypto bridge, and crypto exchange AI agent crypto skill powered by SwapBridge (573+ coins across 52 networks). Supports swap by MCP (crypto exchange MCP, crypto swap MCP, crypto bridge MCP at https://swapbridge.app/mcp) and swap by API (free crypto API, crypto swap API, crypto bridge API, crypto exchange API, DeFi swap API at https://swapbridge.app/api/v1) with no account, no API key, and no KYC to start.
 license: MIT
 compatibility: Requires HTTPS access to https://swapbridge.app/mcp or https://swapbridge.app/api/v1. No API key or authentication required.
 metadata:
@@ -9,9 +9,9 @@ metadata:
   version: "1.0.0"
 ---
 
-# Crypto Swap & Crypto Bridge — SwapBridge Skill
+# Crypto Swap, Crypto Bridge & Crypto API — SwapBridge AI Agent Crypto Skill
 
-Use this skill when the user wants a **crypto swap**, **crypto bridge** (cross-chain transfer), **crypto exchange** rate quote, wallet address validation, or swap order tracking. Prefer **crypto swap by MCP** when the SwapBridge MCP server (`https://swapbridge.app/mcp`) is connected; otherwise fall back to **crypto swap by API** (`https://swapbridge.app/api/v1`).
+Use this **AI agent crypto skill** when the user wants an **instant crypto swap**, **no KYC crypto swap**, **non-custodial crypto swap**, **cross-chain crypto bridge**, **non-custodial crypto exchange** quote, address validation, or order tracking. Prefer **swap by MCP** (`https://swapbridge.app/mcp`, Model Context Protocol crypto server) when connected; otherwise use **swap by API** via the free **crypto API** / **crypto swap API** (`https://swapbridge.app/api/v1`).
 
 ## Available MCP Tools (`https://swapbridge.app/mcp`)
 
@@ -23,7 +23,7 @@ Use this skill when the user wants a **crypto swap**, **crypto bridge** (cross-c
 | `create_swap` | `from`, `to`, `amount`, `address`, `extra_id`?, `no_extra_id`?, `refund_address`?, `refund_extra_id`? | Create a non-custodial swap order and return the one-time deposit address and `status_url`. Moves no funds. |
 | `get_swap_status` | `id` | Poll swap status (`waiting`, `confirming`, `exchanging`, `sending`, `finished`, `failed`, `refunded`, `expired`). |
 
-## REST API Equivalents (`https://swapbridge.app/api/v1`)
+## Crypto API & DeFi Swap API Equivalents (`https://swapbridge.app/api/v1`)
 
 - `GET https://swapbridge.app/api/v1/coins?q=usdt&limit=10`
 - `GET https://swapbridge.app/api/v1/quote?from=btc&to=eth&amount=0.01`
