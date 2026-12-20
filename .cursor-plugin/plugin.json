@@ -1,0 +1,25 @@
+{
+  "name": "swapbridge",
+  "displayName": "Crypto Swap — SwapBridge",
+  "version": "1.0.0",
+  "description": "Crypto swap, crypto bridge, and crypto exchange MCP server & skill for 573+ coins across 52 networks. Zero auth.",
+  "author": {
+    "name": "SwapBridge",
+    "email": "master@swapbridge.app",
+    "url": "https://swapbridge.app"
+  },
+  "homepage": "https://swapbridge.app/developers",
+  "repository": "https://github.com/sagteam-dev/swapbridge",
+  "license": "MIT",
+  "logo": "assets/logo-400.png",
+  "skills": "skills",
+  "mcpServers": ".mcp.json",
+  "keywords": [
+    "crypto-swap",
+    "crypto-bridge",
+    "crypto-exchange",
+    "crypto-exchange-mcp",
+    "mcp",
+    "skill"
+  ]
+}
