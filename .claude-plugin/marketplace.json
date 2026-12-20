@@ -2,7 +2,6 @@
   "name": "swapbridge",
   "owner": {
     "name": "SwapBridge",
-    "email": "master@swapbridge.app",
     "url": "https://swapbridge.app"
   },
   "description": "SwapBridge plugins for non-custodial crypto swap, crypto bridge, and crypto exchange via MCP and REST API.",
@@ -15,7 +14,6 @@
       "category": "finance",
       "author": {
         "name": "SwapBridge",
-        "email": "master@swapbridge.app",
         "url": "https://swapbridge.app"
       },
       "license": "MIT"

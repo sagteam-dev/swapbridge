@@ -4,7 +4,7 @@ description: Non-custodial crypto swap, instant crypto swap, cross-chain crypto 
 license: MIT
 compatibility: Requires HTTPS access to https://swapbridge.app/mcp or https://swapbridge.app/api/v1. No API key or authentication required.
 metadata:
-  author: SwapBridge (master@swapbridge.app)
+  author: SwapBridge
   website: https://swapbridge.app/developers
   version: "1.0.0"
 ---

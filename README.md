@@ -16,7 +16,7 @@
 - **Remote MCP Endpoint (`crypto swap mcp` / `crypto bridge mcp`):** `https://swapbridge.app/mcp` (Streamable HTTP, stateless, zero auth)
 - **REST API Base URL (`crypto api` / `crypto exchange api` / `defi swap api`):** `https://swapbridge.app/api/v1` ([OpenAPI 3.1](https://swapbridge.app/openapi.json))
 - **LLM Documentation:** [`llms.txt`](https://swapbridge.app/llms.txt) · [`llms-full.txt`](https://swapbridge.app/llms-full.txt)
-- **Contact:** [master@swapbridge.app](mailto:master@swapbridge.app) · [Contact Page](https://swapbridge.app/contact)
+- **Contact:** [swapbridge.app/contact](https://swapbridge.app/contact)
 
 ---
 
@@ -148,7 +148,7 @@ curl "https://swapbridge.app/api/v1/swaps/{id}"
 - **MCP server limits:** 300 tool calls/minute and 30 swap creations/10 minutes per IP.
 - **Non-custodial architecture:** Creating a swap moves no funds and never connects to a user's wallet or requests seed phrases or private keys. Users send coins directly from their own wallet to a one-time deposit address.
 - **Execution:** Swaps are executed by ChangeNOW. Quotes include the exchange fee, SwapBridge's margin, and the payout network fee.
-- **Status & Support:** Every swap has a public status page at `https://swapbridge.app/tx/{id}`. For support, contact [master@swapbridge.app](mailto:master@swapbridge.app) or visit [swapbridge.app/contact](https://swapbridge.app/contact).
+- **Status & Support:** Every swap has a public status page at `https://swapbridge.app/tx/{id}`. For support, visit [swapbridge.app/contact](https://swapbridge.app/contact).
 
 ---
 

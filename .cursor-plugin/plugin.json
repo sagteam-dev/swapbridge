@@ -1,11 +1,10 @@
 {
   "name": "swapbridge",
-  "displayName": "Crypto Swap — SwapBridge",
+  "displayName": "Crypto Swap \u2014 SwapBridge",
   "version": "1.0.0",
   "description": "Crypto swap, crypto bridge, and crypto exchange MCP server & skill for 573+ coins across 52 networks. Zero auth.",
   "author": {
     "name": "SwapBridge",
-    "email": "master@swapbridge.app",
     "url": "https://swapbridge.app"
   },
   "homepage": "https://swapbridge.app/developers",
