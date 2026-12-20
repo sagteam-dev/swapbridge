@@ -1,49 +1,107 @@
 ---
 name: swapbridge
-description: Non-custodial crypto swap, instant crypto swap, cross-chain crypto bridge, and crypto exchange AI agent crypto skill powered by SwapBridge (573+ coins across 52 networks). Supports swap by MCP (crypto exchange MCP, crypto swap MCP, crypto bridge MCP at https://swapbridge.app/mcp) and swap by API (free crypto API, crypto swap API, crypto bridge API, crypto exchange API, DeFi swap API at https://swapbridge.app/api/v1) with no account, no API key, and no KYC to start.
+description: Swap one cryptocurrency for another through SwapBridge (swapbridge.app), with no account, API key or wallet connection. Use when the user wants to swap, exchange, convert or bridge crypto between coins or networks (for example BTC to ETH, or USDT on Tron to SOL), asks for a crypto swap quote or rate, wants to check that a wallet address fits a coin, or asks about the status of a SwapBridge swap ID. Works through the SwapBridge MCP server or its REST API.
 license: MIT
-compatibility: Requires HTTPS access to https://swapbridge.app/mcp or https://swapbridge.app/api/v1. No API key or authentication required.
+compatibility: Needs HTTPS access to swapbridge.app, through the MCP server at https://swapbridge.app/mcp or through HTTP requests (curl or a fetch tool) to https://swapbridge.app/api/v1. No API key.
 metadata:
   author: SwapBridge
-  website: https://swapbridge.app/developers
+  homepage: https://swapbridge.app/developers
   version: "1.0.0"
 ---
 
-# Crypto Swap, Crypto Bridge & Crypto API — SwapBridge AI Agent Crypto Skill
+# SwapBridge crypto swaps
 
-Use this **AI agent crypto skill** when the user wants an **instant crypto swap**, **no KYC crypto swap**, **non-custodial crypto swap**, **cross-chain crypto bridge**, **non-custodial crypto exchange** quote, address validation, or order tracking. Prefer **swap by MCP** (`https://swapbridge.app/mcp`, Model Context Protocol crypto server) when connected; otherwise use **swap by API** via the free **crypto API** / **crypto swap API** (`https://swapbridge.app/api/v1`).
+SwapBridge swaps one coin for another. The user sends coins from their own wallet to a one-time deposit address, and the swapped coins go to the payout address the user chose. ChangeNOW executes the swaps. There is no account, no API key and no wallet connection.
 
-## Available MCP Tools (`https://swapbridge.app/mcp`)
+You never move money. Creating a swap only returns a deposit address. Nothing happens until the user sends the coins from their own wallet.
 
-| Tool | Inputs | Purpose |
-| --- | --- | --- |
-| `list_coins` | `query`?, `side`? (`send` | `receive`), `limit`? | Search 573+ coins across 52 networks and get exact lowercase tickers (e.g. `btc`, `eth`, `sol`, `xmr`, `usdttrc20`, `usdterc20`). |
-| `get_quote` | `from`, `to`, `amount`? or `receive_amount`?, `fixed_rate`? | Get an estimated floating-rate quote with fees included plus `min_amount` and `max_amount`. |
-| `validate_address` | `coin`, `address` | Verify that a payout or refund address matches the target coin and network format. |
-| `create_swap` | `from`, `to`, `amount`, `address`, `extra_id`?, `no_extra_id`?, `refund_address`?, `refund_extra_id`? | Create a non-custodial swap order and return the one-time deposit address and `status_url`. Moves no funds. |
-| `get_swap_status` | `id` | Poll swap status (`waiting`, `confirming`, `exchanging`, `sending`, `finished`, `failed`, `refunded`, `expired`). |
+## Choose how to call SwapBridge
 
-## Crypto API & DeFi Swap API Equivalents (`https://swapbridge.app/api/v1`)
+1. **MCP tools.** If tools named `list_coins`, `get_quote`, `validate_address`, `create_swap` and `get_swap_status` are available, use them. To add the server to a client: URL `https://swapbridge.app/mcp`, transport Streamable HTTP, no authentication.
+2. **REST API.** Otherwise make HTTP requests to `https://swapbridge.app/api/v1` (JSON in and out, no key, CORS open). Each tool has an endpoint:
 
-- `GET https://swapbridge.app/api/v1/coins?q=usdt&limit=10`
-- `GET https://swapbridge.app/api/v1/quote?from=btc&to=eth&amount=0.01`
-- `GET https://swapbridge.app/api/v1/validate?coin=eth&address=0x...`
-- `POST https://swapbridge.app/api/v1/swaps` (JSON body: `from`, `to`, `amount`, `address`, optional `extra_id`, `no_extra_id`, `refund_address`, `refund_extra_id`)
-- `GET https://swapbridge.app/api/v1/swaps/{id}`
+| MCP tool | REST call |
+| --- | --- |
+| `list_coins` | `GET /coins?q=usdt&side=receive&limit=20` |
+| `get_quote` | `GET /quote?from=btc&to=eth&amount=0.01` or `&receive_amount=0.3` |
+| `validate_address` | `GET /validate?coin=eth&address=0x...` |
+| `create_swap` | `POST /swaps` with a JSON body |
+| `get_swap_status` | `GET /swaps/{id}` |
 
-## Recommended Swap Flow
+3. **No HTTP access.** Send the user to the pair page, `https://swapbridge.app/swap/{from}-to-{to}`, for example `https://swapbridge.app/swap/btc-to-eth`.
 
-1. **Resolve exact tickers:** If the user names a multi-network asset (like USDT or USDC) or an unfamiliar coin, call `list_coins` first and confirm the exact network (`usdttrc20` vs `usdterc20` vs `usdtbsc`, etc.).
-2. **Quote the pair:** Call `get_quote` with `from`, `to`, and `amount` (or `receive_amount`). Clearly state that quotes are floating-rate estimates (`flow: "standard"`) with exchange and payout network fees already included, and show `min_amount`.
-3. **Validate the address:** Call `validate_address` on the user's payout address (and refund address if supplied).
-4. **Confirm before creating:** Repeat the send coin/network, send amount, estimated receive amount, payout address, and any memo/tag (`extra_id`) and get explicit user confirmation before calling `create_swap`.
-5. **Present deposit instructions:** After `create_swap`, show `deposit.amount`, `deposit.coin` / `deposit.network`, `deposit.address`, `deposit.extra_id` (if present), and `status_url` (`https://swapbridge.app/tx/{id}`). If `deposit.address` is `null`, poll `get_swap_status` rather than calling `create_swap` again.
-6. **Track progress:** Use `get_swap_status` to report live progress. Never claim funds were sent or received unless `get_swap_status` confirms it.
+## Tickers
 
-## Safety Rules
+Every call names coins by lowercase tickers that include the network:
 
-- Never ask for seed phrases, private keys, or wallet connections.
-- Never invent, guess, or alter a wallet address or memo/tag.
-- Only set `no_extra_id: true` when the receiving coin has `needs_extra_id: true` and the user explicitly confirms their wallet requires no memo/tag.
-- Fixed rates are currently unavailable (`fixed_rate_available: false`); do not pass `fixed_rate: true`.
-- Same-coin private swaps are available on the web at `https://swapbridge.app/private`; API/MCP swaps require `from !== to`.
+- `btc`, `eth`, `sol`, `xmr`, `ltc`, `xrp`, `ton`, `trx`
+- USDT: `usdttrc20` (Tron), `usdterc20` (Ethereum), `usdtbsc` (BNB Smart Chain), `usdtsol` (Solana), `usdtton` (TON), `usdtmatic` (Polygon), `usdtarb` (Arbitrum One), `usdtbase` (Base)
+- USDC: `usdc` (Ethereum), `usdcsol`, `usdcbase`, `usdcarb`, `usdcmatic`
+
+When the user names a token that exists on several networks, such as USDT or USDC, ask which network, or infer it from their wallet address and say so. Look up anything you are unsure of with `list_coins` (or `GET /coins?q=...`). Each coin record has `ticker`, `network_name`, `needs_extra_id`, `extra_id_name`, `can_send` and `can_receive`.
+
+## Swap flow
+
+1. **Quote.** Call `get_quote` with `from`, `to` and `amount` (what the user sends), or `receive_amount` when the user says how much they want to get.
+   - Tell the user `receive_amount` and `min_amount`. Keep amounts as the decimal strings you received; don't round them.
+   - Quotes are floating-rate estimates with the exchange fee and the payout network fee already included. The final amount can differ a little.
+   - Fixed rates are not available right now. Don't send `fixed_rate`.
+   - Errors `below_min` and `above_max` include `min_amount` and `max_amount`. Offer an amount inside the range.
+2. **Payout address.** Ask the user for the address that should receive the coins. Never invent, guess, complete or correct an address yourself. Call `validate_address` with the receive coin:
+   - `valid: true`: continue.
+   - `valid: false`: tell the user and ask for the address again.
+   - `valid: null`: the check could not run. Say so and ask the user to check the address carefully.
+3. **Memo or tag.** If the receive coin has `needs_extra_id: true` (XRP destination tag; memo for TON, USDT on TON, XLM, HBAR, ATOM and others), ask for the memo or tag. Exchange deposit addresses usually need one. Set `no_extra_id: true` only when the user confirms their wallet doesn't use one.
+4. **Refund address.** Ask for an address of the coin the user sends, for refunds if the swap fails. It's optional, but recommend it.
+5. **Confirm.** Repeat the send coin and network, send amount, estimated receive amount, payout address and memo. Wait for an explicit yes.
+6. **Create.** Call `create_swap` once, with `from`, `to`, `amount`, `address` and, if any, `extra_id`, `no_extra_id`, `refund_address` and `refund_extra_id`. If the call times out or you get no answer, don't call it again on your own: a swap may already exist. Tell the user and let them decide.
+7. **Show the deposit.** Show the user, exactly as returned:
+   - `deposit.amount` and the coin, and `deposit.network`
+   - `deposit.address`
+   - `deposit.extra_id` with its `extra_id_name`, when present. Warn that a deposit without it can be lost.
+   - `status_url`, the page where the user can follow the swap (`https://swapbridge.app/tx/{id}`)
+
+   If `deposit.address` is null, call `get_swap_status` to get it. Never give an address that the API did not return.
+8. **Track.** Call `get_swap_status` when the user asks. Statuses:
+   - `new`, `waiting`: no deposit seen yet.
+   - `confirming`: the deposit arrived and is being confirmed.
+   - `exchanging`, `sending`: the swap is running.
+   - `finished`: done. `payout.hash` is the payout transaction.
+   - `failed`: the user should contact support with the swap ID.
+   - `refunded`: the deposit was sent back, to the refund address if one was given.
+   - `verifying`: on hold for a compliance check. The user should contact support with the swap ID; funds stay on hold until the check is done.
+   - `expired`: no deposit arrived in time. The user must not send to the old address; create a new swap.
+
+## Rules
+
+- Never ask for seed phrases, private keys, exchange logins or wallet connections.
+- Never say coins were sent or received unless `get_swap_status` shows it.
+- `from` and `to` must differ. Same-coin private transfers are only on the website: `https://swapbridge.app/private`.
+- Errors come as `{"ok": false, "error": "code", "message": "...", "fields": {...}}`. Read `fields` to see which input to fix, and tell the user the `message`.
+- Rate limits per IP address: REST API 120 reads per minute and 12 swap creations per 10 minutes; MCP 300 tool calls per minute and 30 swap creations per 10 minutes. On `rate_limited` (HTTP 429), wait the `Retry-After` seconds.
+- Help with a swap: `https://swapbridge.app/contact`, with the swap ID.
+
+## REST examples
+
+```bash
+# Find the ticker for USDT on Tron
+curl "https://swapbridge.app/api/v1/coins?q=usdt%20tron&limit=3"
+
+# Quote 0.01 BTC to ETH
+curl "https://swapbridge.app/api/v1/quote?from=btc&to=eth&amount=0.01"
+
+# Check a payout address
+curl "https://swapbridge.app/api/v1/validate?coin=eth&address=0x1111111111111111111111111111111111111111"
+
+# Create the swap (only after the user confirmed)
+curl -X POST "https://swapbridge.app/api/v1/swaps" \
+  -H "Content-Type: application/json" \
+  -d '{"from":"btc","to":"eth","amount":"0.01","address":"0x1111111111111111111111111111111111111111"}'
+
+# Status
+curl "https://swapbridge.app/api/v1/swaps/SWAP_ID"
+```
+
+The 0x1111... address is an example. Always use the address the user gives you.
+
+Full docs: https://swapbridge.app/docs/api and https://swapbridge.app/docs/mcp. OpenAPI: https://swapbridge.app/openapi.json.
