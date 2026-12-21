@@ -86,7 +86,22 @@ Custom MCP servers are available to Business, Enterprise and Edu workspaces on t
 }
 ```
 
-### Windsurf, Cline and other MCP clients
+### Cline
+
+Add this to `cline_mcp_settings.json` (**Configure MCP Servers** in the Cline panel). Keep `"type": "streamableHttp"`: without it Cline uses the older SSE transport, which this server does not support.
+
+```json
+{
+  "mcpServers": {
+    "swapbridge": {
+      "type": "streamableHttp",
+      "url": "https://swapbridge.app/mcp"
+    }
+  }
+}
+```
+
+### Windsurf and other MCP clients
 
 Add a remote Streamable HTTP server pointing to `https://swapbridge.app/mcp` (no authentication). Clients that only run local servers can connect through `mcp-remote`:
 

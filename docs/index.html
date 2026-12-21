@@ -81,7 +81,7 @@
             "name": "How do I install the SwapBridge AI agent crypto skill?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Run 'npx skills add sagteam-dev/swapbridge' to install the skill, or connect directly to https://swapbridge.app/mcp in Claude Code, Cursor, VS Code, or any Model Context Protocol client."
+              "text": "Run 'npx skills add sagteam-dev/swapbridge' or 'npx skills add https://swapbridge.app' to install the skill, or connect directly to https://swapbridge.app/mcp in Claude, ChatGPT, Claude Code, Cursor, VS Code, Cline, or any Model Context Protocol client."
             }
           }
         ]
@@ -204,7 +204,7 @@
         </div>
         <div class="card">
           <strong>No KYC to Start &amp; Non-Custodial</strong>
-          <p>Creating a swap moves no funds and never touches private keys. Users send directly from their own wallet to a one-time deposit address.</p>
+          <p>Creating a swap moves no funds and never touches private keys. Users send directly from their own wallet to a one-time deposit address. A swap can be paused for a compliance check.</p>
         </div>
         <div class="card">
           <strong>All-In Quotes &amp; Live Tracking</strong>
@@ -217,19 +217,49 @@
       <h2>AI Agent Crypto Skill &amp; Model Context Protocol Crypto Server</h2>
       <h3>1. Install the AI Agent Crypto Skill</h3>
       <pre><code>npx skills add sagteam-dev/swapbridge</code></pre>
+      <p>Or install the same skill from the website, which lists it at <a href="https://swapbridge.app/.well-known/agent-skills/index.json"><code>/.well-known/agent-skills/index.json</code></a>: <code>npx skills add https://swapbridge.app</code>. Assistants that can read web pages can load <a href="https://swapbridge.app/skill.md">swapbridge.app/skill.md</a> directly.</p>
 
       <h3>2. Connect Claude Code (Crypto Swap MCP / Crypto Bridge MCP)</h3>
       <pre><code>claude mcp add --transport http swapbridge https://swapbridge.app/mcp</code></pre>
+      <p>Or install the plugin, which adds the MCP server and the skill in one step: <code>/plugin install swapbridge --marketplace sagteam-dev/swapbridge</code>. On Claude Code versions before 2.1.275, run <code>/plugin marketplace add sagteam-dev/swapbridge</code> first, then <code>/plugin install swapbridge@swapbridge</code>.</p>
 
-      <h3>3. Cursor / Claude Desktop / VS Code Config</h3>
+      <h3>3. Claude and ChatGPT</h3>
+      <p><strong>Claude (claude.ai and Claude Desktop):</strong> open <a href="https://claude.ai/customize/connectors">claude.ai/customize/connectors</a>, choose Add, then Add custom connector. Enter the URL <code>https://swapbridge.app/mcp</code> and choose No sign-in.</p>
+      <p><strong>ChatGPT:</strong> open <a href="https://chatgpt.com/plugins">chatgpt.com/plugins</a>, press the plus button and choose Add custom MCP server. Enter the URL and leave authentication off. Available to Business, Enterprise and Edu workspaces on the web.</p>
+
+      <h3>4. Cursor (now Grok Build)</h3>
+      <p>Add to <code>~/.cursor/mcp.json</code> for all projects or <code>.cursor/mcp.json</code> for one project:</p>
       <pre><code>{
   "mcpServers": {
     "swapbridge": {
-      "type": "http",
       "url": "https://swapbridge.app/mcp"
     }
   }
 }</code></pre>
+
+      <h3>5. VS Code with GitHub Copilot</h3>
+      <p>Add to <code>.mcp.json</code> in the workspace root or to <code>~/.copilot/mcp-config.json</code>. The older <code>.vscode/mcp.json</code> format is deprecated for new Copilot setups.</p>
+      <pre><code>{
+  "mcpServers": {
+    "swapbridge": {
+      "type": "http",
+      "url": "https://swapbridge.app/mcp",
+      "tools": ["*"]
+    }
+  }
+}</code></pre>
+
+      <h3>6. Cline and Other MCP Clients</h3>
+      <p>In Cline, keep <code>"type": "streamableHttp"</code>. Without it Cline uses the older SSE transport, which this server does not support.</p>
+      <pre><code>{
+  "mcpServers": {
+    "swapbridge": {
+      "type": "streamableHttp",
+      "url": "https://swapbridge.app/mcp"
+    }
+  }
+}</code></pre>
+      <p>Clients that only run local servers can connect through <code>npx -y mcp-remote https://swapbridge.app/mcp</code>.</p>
 
       <h3>Verified Live MCP Tools (<code>https://swapbridge.app/mcp</code>)</h3>
       <table>
@@ -238,10 +268,10 @@
         </thead>
         <tbody>
           <tr><td><code>list_coins</code></td><td><code>query</code>?, <code>side</code>?, <code>limit</code>?</td><td>Search 573+ supported coins and retrieve exact lowercase tickers, networks, and memo requirements.</td></tr>
-          <tr><td><code>get_quote</code></td><td><code>from</code>, <code>to</code>, <code>amount</code>? | <code>receive_amount</code>?</td><td>Get floating-rate instant crypto swap quotes with fees included plus min/max send limits.</td></tr>
+          <tr><td><code>get_quote</code></td><td><code>from</code>, <code>to</code>, <code>amount</code>? | <code>receive_amount</code>?</td><td>Get floating-rate instant crypto swap quotes with fees included plus min/max send limits. Fixed rates are not available at the moment.</td></tr>
           <tr><td><code>validate_address</code></td><td><code>coin</code>, <code>address</code></td><td>Validate a payout or refund wallet address format before creating a swap.</td></tr>
           <tr><td><code>create_swap</code></td><td><code>from</code>, <code>to</code>, <code>amount</code>, <code>address</code>, optional memo/refund</td><td>Create a non-custodial swap order and return a one-time deposit address and live status URL.</td></tr>
-          <tr><td><code>get_swap_status</code></td><td><code>id</code></td><td>Check real-time swap status, deposit/payout hashes, and completion state.</td></tr>
+          <tr><td><code>get_swap_status</code></td><td><code>id</code></td><td>Check real-time swap status (<code>new</code>, <code>waiting</code>, <code>confirming</code>, <code>exchanging</code>, <code>sending</code>, <code>finished</code>, <code>failed</code>, <code>refunded</code>, <code>verifying</code>, <code>expired</code>) and deposit/payout hashes.</td></tr>
         </tbody>
       </table>
     </section>
@@ -259,7 +289,7 @@ curl "https://swapbridge.app/api/v1/validate?coin=eth&amp;address=0x111111111111
 curl -X POST "https://swapbridge.app/api/v1/swaps" \
   -H "Content-Type: application/json" \
   -d '{"from":"btc","to":"eth","amount":"0.01","address":"0x1111111111111111111111111111111111111111"}'</code></pre>
-      <p>Rate limits: REST API allows 120 read requests/min and 12 swap creations/10 min per IP; MCP allows 300 tool calls/min and 30 swap creations/10 min per IP. Swaps are executed by ChangeNOW.</p>
+      <p>Rate limits: REST API allows 120 read requests/min and 12 swap creations/10 min per IP; MCP allows 300 tool calls/min and 30 swap creations/10 min per IP. Swaps are executed by ChangeNOW. API and MCP swaps need two different coins; private same-coin transfers are on the website at <a href="https://swapbridge.app/private">swapbridge.app/private</a>.</p>
     </section>
 
     <section id="faq">
@@ -274,7 +304,7 @@ curl -X POST "https://swapbridge.app/api/v1/swaps" \
       </div>
       <div class="faq-item">
         <h3>How can AI agents swap by MCP or swap by API?</h3>
-        <p>Install the AI agent crypto skill with <code>npx skills add sagteam-dev/swapbridge</code> or add <code>https://swapbridge.app/mcp</code> directly to Claude Code, Cursor, VS Code, Windsurf, or ChatGPT.</p>
+        <p>Install the AI agent crypto skill with <code>npx skills add sagteam-dev/swapbridge</code> or <code>npx skills add https://swapbridge.app</code>, or add <code>https://swapbridge.app/mcp</code> directly to Claude, ChatGPT, Claude Code, Cursor, VS Code, Cline, or any other MCP client.</p>
       </div>
     </section>
   </main>
