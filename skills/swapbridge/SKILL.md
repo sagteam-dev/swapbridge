@@ -11,7 +11,7 @@ metadata:
 
 # SwapBridge crypto swaps
 
-SwapBridge swaps one coin for another. The user sends coins from their own wallet to a one-time deposit address, and the swapped coins go to the payout address the user chose. ChangeNOW executes the swaps. There is no account, no API key and no wallet connection.
+SwapBridge swaps one coin for another. The user sends coins from their own wallet to a one-time deposit address, and the swapped coins go to the payout address the user chose. An instant exchange partner executes the swaps. There is no account, no API key and no wallet connection.
 
 You never move money. Creating a swap only returns a deposit address. Nothing happens until the user sends the coins from their own wallet.
 

@@ -200,8 +200,8 @@ curl "https://swapbridge.app/api/v1/swaps/{id}"
 - **REST API limits:** 120 read requests/minute and 12 swap creations/10 minutes per IP.
 - **MCP server limits:** 300 tool calls/minute and 30 swap creations/10 minutes per IP.
 - **Non-custodial architecture:** Creating a swap moves no funds and never connects to a user's wallet or requests seed phrases or private keys. Users send coins directly from their own wallet to a one-time deposit address.
-- **Execution:** Swaps are executed by ChangeNOW. Quotes include the exchange fee, SwapBridge's margin, and the payout network fee.
-- **Compliance checks:** ChangeNOW can pause a swap for a check (status `verifying`). The user then contacts support with the swap ID.
+- **Execution:** Swaps are executed by an instant exchange partner. Quotes include the exchange fee, SwapBridge's margin, and the payout network fee.
+- **Compliance checks:** The exchange partner can pause a swap for a check (status `verifying`). The user then contacts support with the swap ID.
 - **Same-coin swaps:** API and MCP swaps need two different coins. Private same-coin transfers are on the website at [swapbridge.app/private](https://swapbridge.app/private).
 - **Status & Support:** Every swap has a public status page at `https://swapbridge.app/tx/{id}`. For support, visit [swapbridge.app/contact](https://swapbridge.app/contact).
 
