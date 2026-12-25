@@ -2,6 +2,8 @@
 
 ![SwapBridge — Crypto Swap, Crypto Bridge, Crypto Exchange MCP & Crypto API](./assets/banner.jpg)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-sagteam-dev-swapbridge-95c1b99a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-sagteam-dev-swapbridge-95c1b99a)
+
 [![Website](https://img.shields.io/badge/Website-swapbridge.app-22c55e?style=flat-square)](https://swapbridge.app)
 [![Developers](https://img.shields.io/badge/Docs-swapbridge.app%2Fdevelopers-0ea5e9?style=flat-square)](https://swapbridge.app/developers)
 [![MCP Server](https://img.shields.io/badge/MCP-Streamable%20HTTP-22c55e?style=flat-square)](https://swapbridge.app/mcp)
