@@ -2,11 +2,11 @@
 name: swapbridge
 description: Swap one cryptocurrency for another through SwapBridge (swapbridge.app), with no account, API key or wallet connection. Use when the user wants to swap, exchange, convert or bridge crypto between coins or networks (for example BTC to ETH, or USDT on Tron to SOL), asks for a crypto swap quote or rate, wants to check that a wallet address fits a coin, or asks about the status of a SwapBridge swap ID. Works through the SwapBridge MCP server or its REST API.
 license: MIT
-compatibility: Needs HTTPS access to swapbridge.app, through the MCP server at https://swapbridge.app/mcp or through HTTP requests (curl or a fetch tool) to https://swapbridge.app/api/v1. No API key.
+compatibility: Needs HTTPS access to swapbridge.app, through the MCP server at https://swapbridge.app/mcp or through HTTP requests to https://swapbridge.app/api/v1. No API key.
 metadata:
   author: SwapBridge
   homepage: https://swapbridge.app/developers
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # SwapBridge crypto swaps
@@ -108,23 +108,37 @@ When the user names a token that exists on several networks, such as USDT or USD
 
 ## REST examples
 
-```bash
-# Find the ticker for USDT on Tron
-curl "https://swapbridge.app/api/v1/coins?q=usdt%20tron&limit=3"
+Find the ticker for USDT on Tron:
 
-# Quote 0.01 BTC to ETH
-curl "https://swapbridge.app/api/v1/quote?from=btc&to=eth&amount=0.01"
+```http
+GET https://swapbridge.app/api/v1/coins?q=usdt%20tron&limit=3
+```
 
-# Check a payout address
-curl "https://swapbridge.app/api/v1/validate?coin=eth&address=0x1111111111111111111111111111111111111111"
+Quote 0.01 BTC to ETH:
 
-# Create the swap (only after the user confirmed)
-curl -X POST "https://swapbridge.app/api/v1/swaps" \
-  -H "Content-Type: application/json" \
-  -d '{"from":"btc","to":"eth","amount":"0.01","address":"0x1111111111111111111111111111111111111111"}'
+```http
+GET https://swapbridge.app/api/v1/quote?from=btc&to=eth&amount=0.01
+```
 
-# Status
-curl "https://swapbridge.app/api/v1/swaps/SWAP_ID"
+Check a payout address:
+
+```http
+GET https://swapbridge.app/api/v1/validate?coin=eth&address=0x1111111111111111111111111111111111111111
+```
+
+Create the swap, only after the user confirmed:
+
+```http
+POST https://swapbridge.app/api/v1/swaps
+Content-Type: application/json
+
+{"from":"btc","to":"eth","amount":"0.01","address":"0x1111111111111111111111111111111111111111"}
+```
+
+Get the status:
+
+```http
+GET https://swapbridge.app/api/v1/swaps/SWAP_ID
 ```
 
 The 0x1111... address is an example. Always use the address the user gives you.

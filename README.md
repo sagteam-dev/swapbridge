@@ -8,7 +8,7 @@
 [![REST API](https://img.shields.io/badge/Crypto%20API-OpenAPI%203.1-6366f1?style=flat-square)](https://swapbridge.app/openapi.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-94a3b8?style=flat-square)](./LICENSE)
 
-**SwapBridge** is a **non-custodial crypto swap**, **cross-chain crypto bridge**, and **non-custodial crypto exchange** offering a free, zero-auth **crypto exchange MCP server**, **crypto api** / **crypto swap api**, **crypto bridge api**, and **AI agent crypto skill**. Run an **instant crypto swap** with **no KYC to start** across **573+ coins and tokens on 52 networks** (Bitcoin, Ethereum, Solana, Monero, USDT, USDC, TON, XRP, and more) with **no account, no API key, and no wallet connection**.
+**SwapBridge** is a **non-custodial crypto swap**, **cross-chain crypto bridge**, and **non-custodial crypto exchange** offering a free, zero-auth **crypto exchange MCP server**, **crypto api** / **crypto swap api**, **crypto bridge api**, and **AI agent crypto skill**. Run an **instant crypto swap** with **no KYC to start** across **570+ coins and tokens on 50+ networks** (Bitcoin, Ethereum, Solana, Monero, USDT, USDC, TON, XRP, and more) with **no account, no API key, and no wallet connection**.
 
 - **Web App:** [https://swapbridge.app](https://swapbridge.app)
 - **Developer Portal:** [https://swapbridge.app/developers](https://swapbridge.app/developers)
@@ -142,7 +142,7 @@ All 5 tools are live on `https://swapbridge.app/mcp` and return both text and `s
 
 | Tool | Required Inputs | Optional Inputs | Description |
 | --- | --- | --- | --- |
-| `list_coins` | — | `query`, `side` (`send` or `receive`), `limit` | Search 573+ supported coins and tokens across 52 networks and retrieve exact lowercase tickers, networks, and memo/tag requirements. |
+| `list_coins` | — | `query`, `side` (`send` or `receive`), `limit` | Search 570+ supported coins and tokens across 50+ networks and retrieve exact lowercase tickers, networks, and memo/tag requirements. |
 | `get_quote` | `from`, `to` | `amount`, `receive_amount`, `fixed_rate` | Estimate a floating-rate **crypto swap** or **cross-chain crypto bridge** transfer with exchange and payout network fees included, plus min/max limits. Fixed rates are not available at the moment. |
 | `validate_address` | `coin`, `address` | — | Validate that a payout or refund wallet address matches the target coin and network format before creating a swap. |
 | `create_swap` | `from`, `to`, `amount`, `address` | `extra_id`, `no_extra_id`, `refund_address`, `refund_extra_id`, `fixed_rate`, `rate_id` | Create a non-custodial swap order and return a one-time deposit address, exact send amount, and live status URL (`https://swapbridge.app/tx/{id}`). Moves no funds. |
