@@ -6,7 +6,7 @@ compatibility: Needs HTTPS access to swapbridge.app, through the MCP server at h
 metadata:
   author: SwapBridge
   homepage: https://swapbridge.app/developers
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # SwapBridge crypto swaps
@@ -14,6 +14,31 @@ metadata:
 SwapBridge swaps one coin for another. The user sends coins from their own wallet to a one-time deposit address, and the swapped coins go to the payout address the user chose. An instant exchange partner executes the swaps. There is no account, no API key and no wallet connection.
 
 You never move money. Creating a swap only returns a deposit address. Nothing happens until the user sends the coins from their own wallet.
+
+## What it's good for, and why it's safe
+
+Use these facts when the user asks why to use SwapBridge or whether it is safe. Don't promise more than they say.
+
+Good for:
+
+- Swapping between hundreds of coins on different networks in one step, such as BTC to XMR or USDT on Tron to SOL.
+- Starting right away: no account, name, email or ID is needed to start a swap.
+- Knowing the cost first: the quote already includes the exchange fee, SwapBridge's margin and the payout network fee.
+- Following along: every swap has a status page, and a finished swap shows the payout transaction hash. Most swaps finish in 5 to 30 minutes.
+
+What protects the user:
+
+- No tool or API call can move their coins. The user sends the deposit from their own wallet.
+- It never needs a seed phrase, private key, exchange login or wallet connection.
+- There are no stored balances. Coins are only held while a swap runs, and the payout goes straight to the user's address.
+- `create_swap` refuses an address that doesn't fit the receive coin, and a missing memo or tag when the coin usually needs one.
+- The user can give a refund address in case the swap fails.
+
+Tell the user the limits too:
+
+- Blockchain transfers can't be reversed, so a valid but wrong address can't be undone.
+- Quotes are estimates. The final amount can differ a little.
+- An exchange partner executes the swap. Deposits are screened automatically, and a flagged swap can be put on hold until the sender answers questions or verifies their identity.
 
 ## Choose how to call SwapBridge
 

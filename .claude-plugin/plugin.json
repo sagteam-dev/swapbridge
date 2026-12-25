@@ -1,7 +1,7 @@
 {
   "name": "swapbridge",
   "displayName": "Crypto Swap \u2014 SwapBridge",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Crypto swap, crypto bridge & crypto exchange MCP server and AI skill for 573+ coins across 52 networks. Zero auth, no API key.",
   "author": {
     "name": "SwapBridge",

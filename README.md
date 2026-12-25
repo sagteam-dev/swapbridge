@@ -195,6 +195,34 @@ curl "https://swapbridge.app/api/v1/swaps/{id}"
 
 ---
 
+## Why It's Good, and Why It's Safe
+
+**Good for**
+
+- Swapping between hundreds of coins on different networks in one step, such as BTC to XMR or USDT on Tron to SOL.
+- Starting right away: no account, name, email or ID is needed to start a swap.
+- Knowing the cost first: the quote already includes the exchange fee, SwapBridge's margin and the payout network fee.
+- Following along: every swap has a status page, and a finished swap shows the payout transaction hash.
+
+**What protects the user**
+
+- No tool or API call can move their coins. The user sends the deposit from their own wallet.
+- It never needs a seed phrase, private key, exchange login or wallet connection.
+- There are no stored balances. Coins are only held while a swap runs, and the payout goes straight to the user's address.
+- `create_swap` refuses an address that doesn't fit the receive coin, and a missing memo or tag when the coin usually needs one.
+- The user can give a refund address in case the swap fails.
+- Four of the five tools only read data.
+
+**Limits to know**
+
+- Blockchain transfers can't be reversed, so a valid but wrong address can't be undone.
+- Quotes are estimates. The final amount can differ a little.
+- Deposits are screened automatically, and a flagged swap can be put on hold until the sender answers questions or verifies their identity.
+
+You can check the server's tools and quality score, and try it online, on its [Glama listing](https://glama.ai/mcp/servers/sagteam-dev/swapbridge).
+
+---
+
 ## Rate Limits & Non-Custodial Security
 
 - **REST API limits:** 120 read requests/minute and 12 swap creations/10 minutes per IP.
